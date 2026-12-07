@@ -86,65 +86,89 @@ export default function App() {
   }
 
   return (
-    <main>
-      <h1>Mis proyectos</h1>
-
-      {error && <p role="alert">{error}</p>}
-      {!error && projects === null && <p>Cargando proyectos…</p>}
-      {projects?.length === 0 && <p>Aún no hay proyectos.</p>}
-      {projects !== null && (
-        <form
-          onSubmit={(event) => {
-            event.preventDefault();
-            void createProject(event.currentTarget);
-          }}
-        >
-          <label>
-            Nombre del proyecto
-            <input name="name" required disabled={creatingProject} />
-          </label>
-
-          <button type="submit" disabled={creatingProject}>
-            {creatingProject ? "Creando…" : "Crear proyecto"}
-          </button>
-
-          {createProjectError && <p role="alert">{createProjectError}</p>}
-        </form>
-      )}
-      {projects && projects.length > 0 && (
-        <ul>
-          {projects.map((project) => (
-            <li key={project.id}>
-              <button type="button" onClick={() => setSelectedProject(project)}>
-                {project.name}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-        {selectedProject && (
-        <section key={selectedProject.id}>
-          <RepositoryForm
-            projectId={selectedProject.id}
-            githubUrl={selectedProject.github_url}
-            onSaved={updateRepository}
-          />
-          {selectedProject.github_url && (
-            <a
-              href={selectedProject.github_url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Abrir repositorio
-            </a>
-          )}
-          <ProjectCommands projectId={selectedProject.id}/>
-          <h2>Última nota de {selectedProject.name}</h2>
-          <LatestSession
-            projectId={selectedProject.id}
-          />
-        </section>
+    <div className="devlog-shell">
+      <aside className="project-nav">
+        <h1>DevLog</h1>
+        <h2>Mis proyectos</h2>
+  
+        {error && <p role="alert">{error}</p>}
+        {!error && projects === null && <p>Cargando proyectos…</p>}
+        {projects?.length === 0 && <p>Aún no hay proyectos.</p>}
+  
+        {projects !== null && (
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              void createProject(event.currentTarget);
+            }}
+          >
+            <label>
+              Nombre del proyecto
+              <input name="name" required disabled={creatingProject} />
+            </label>
+  
+            <button type="submit" disabled={creatingProject}>
+              {creatingProject ? "Creando…" : "Crear proyecto"}
+            </button>
+  
+            {createProjectError && <p role="alert">{createProjectError}</p>}
+          </form>
         )}
-    </main>
+  
+        {projects && projects.length > 0 && (
+          <ul>
+            {projects.map((project) => (
+              <li key={project.id}>
+                <button type="button" onClick={() => setSelectedProject(project)}>
+                  {project.name}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </aside>
+  
+      <main className="workspace">
+        {selectedProject ? (
+          <section key={selectedProject.id}>
+            <header className="project-header">
+              <h2>{selectedProject.name}</h2>
+  
+              {selectedProject.github_url && (
+                <a
+                  href={selectedProject.github_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Abrir repositorio
+                </a>
+              )}
+            </header>
+  
+            <details className="repository-editor">
+              <summary>Editar enlace de GitHub</summary>
+              <RepositoryForm
+                projectId={selectedProject.id}
+                githubUrl={selectedProject.github_url}
+                onSaved={updateRepository}
+              />
+            </details>
+  
+            <div className="project-columns">
+              <div className="panel">
+                <h2>Bitácora</h2>
+                <LatestSession projectId={selectedProject.id} />
+              </div>
+  
+              <div className="panel">
+                <ProjectCommands projectId={selectedProject.id} />
+              </div>
+            </div>
+          </section>
+        ) : (
+          <p>Selecciona un proyecto para ver su bitácora y sus comandos.</p>
+        )}
+      </main>
+    </div>
   );
 }
