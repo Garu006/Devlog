@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
-import RepositoryForm from "./RepositoryForm";
+import { useEffect, useState } from "react"
 import ProjectCommands from "./ProjectsCommands";
+import RepositoryEditor from "./RepositoryEditor";
 
 type Project = {
   id: number;
@@ -117,9 +117,13 @@ export default function App() {
   
         {projects && projects.length > 0 && (
           <ul>
-            {projects.map((project) => (
+              {projects.map((project) => (
               <li key={project.id}>
-                <button type="button" onClick={() => setSelectedProject(project)}>
+                <button
+                  type="button"
+                  aria-current={selectedProject?.id === project.id}
+                  onClick={() => setSelectedProject(project)}
+                >
                   {project.name}
                 </button>
               </li>
@@ -133,26 +137,25 @@ export default function App() {
           <section key={selectedProject.id}>
             <header className="project-header">
               <h2>{selectedProject.name}</h2>
-  
-              {selectedProject.github_url && (
-                <a
-                  href={selectedProject.github_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Abrir repositorio
-                </a>
-              )}
+
+              <div className="project-actions">
+                {selectedProject.github_url && (
+                  <a
+                    className="project-link"
+                    href={selectedProject.github_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Abrir Repositorio
+                  </a>
+                )}
+                <RepositoryEditor
+                  projectId={selectedProject.id}
+                  githubUrl={selectedProject.github_url}
+                  onSaved={updateRepository}
+                />
+              </div>
             </header>
-  
-            <details className="repository-editor">
-              <summary>Editar enlace de GitHub</summary>
-              <RepositoryForm
-                projectId={selectedProject.id}
-                githubUrl={selectedProject.github_url}
-                onSaved={updateRepository}
-              />
-            </details>
   
             <div className="project-columns">
               <div className="panel">
