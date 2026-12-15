@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import AnimatedDisclosure from "./components/AnimatedDisclosure";
 
 type WorkSession = {
   id: number;
@@ -41,7 +42,10 @@ export default function LatestSession({ projectId }: { projectId: number }) {
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
 
-  async function saveSession(event: FormEvent<HTMLFormElement>) {
+  async function saveSession(
+    event: FormEvent<HTMLFormElement>,
+    closeEditor: () => void,
+  ) {
     event.preventDefault();
 
     const form = event.currentTarget;
@@ -69,6 +73,7 @@ export default function LatestSession({ projectId }: { projectId: number }) {
       const saved: WorkSession = await response.json();
       setSessions((current) => [saved, ...(current ?? [])]);
       form.reset();
+      closeEditor();
     } catch {
       setSaveError("No se pudo guardar la nota. Inténtalo de nuevo.");
     } finally {
@@ -90,38 +95,53 @@ export default function LatestSession({ projectId }: { projectId: number }) {
               {sessionDate.format(new Date(latest.created_at))}
             </time>
           </p>
-          <p><strong>Qué hice</strong> — {latest.summary}</p>
-          <p><strong>Qué sigue</strong> — {latest.next_step}</p>
+
+          <p className="latest-next-step">
+            <strong>Qué sigue</strong>
+            <span>{latest.next_step}</span>
+          </p>
+
+          <p>
+            <strong>Qué hice</strong> — {latest.summary}
+          </p>
         </>
       ) : (
         <p>Este proyecto aún no tiene notas.</p>
       )}
 
-      <form onSubmit={saveSession}>
-        <fieldset disabled={saving}>
-          <legend>Nueva nota</legend>
+      <AnimatedDisclosure
+        label="Nueva nota"
+        openLabel="Cerrar nueva nota"
+        className="note-editor"
+      >
+        {(closeEditor) => (
+          <form onSubmit={(event) => void saveSession(event, closeEditor)}>
+            <fieldset disabled={saving}>
+              <legend>Datos de la nota</legend>
 
-          <p>
-            <label>
-              Qué hice
-              <textarea name="summary" required />
-            </label>
-          </p>
+              <p>
+                <label>
+                  Qué hice
+                  <textarea name="summary" rows={3} required />
+                </label>
+              </p>
 
-          <p>
-            <label>
-              Qué sigue
-              <textarea name="next_step" required />
-            </label>
-          </p>
+              <p>
+                <label>
+                  Qué sigue
+                  <textarea name="next_step" rows={3} required />
+                </label>
+              </p>
 
-          <button type="submit">
-            {saving ? "Guardando…" : "Guardar nota"}
-          </button>
-        </fieldset>
+              <button type="submit">
+                {saving ? "Guardando…" : "Guardar nota"}
+              </button>
+            </fieldset>
 
-        {saveError && <p role="alert">{saveError}</p>}
-      </form>
+            {saveError && <p role="alert">{saveError}</p>}
+          </form>
+        )}
+      </AnimatedDisclosure>
 
       {sessions.length > 1 && (
         <section>
@@ -133,8 +153,13 @@ export default function LatestSession({ projectId }: { projectId: number }) {
                 <time dateTime={session.created_at}>
                   {sessionDate.format(new Date(session.created_at))}
                 </time>
-                <p><strong>Qué hice</strong> — {session.summary}</p>
-                <p><strong>Qué sigue</strong> — {session.next_step}</p>
+
+                <p>
+                  <strong>Qué hice</strong> — {session.summary}
+                </p>
+                <p>
+                  <strong>Qué sigue</strong> — {session.next_step}
+                </p>
               </li>
             ))}
           </ol>
