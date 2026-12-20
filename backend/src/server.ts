@@ -145,14 +145,15 @@ app.patch("/projects/:id", async (req, res) => {
   const value = req.body?.github_url;
   const url = typeof value === "string" ? URL.parse(value.trim()) : null;
 
-  if (
-    !url ||
-    url.protocol !== "https:" ||
+  if (!url || url.protocol !== "https:" ||
     url.hostname !== "github.com" ||
+    url.port ||
+    !/^\/[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9._-]+\/?$/.test(url.pathname) ||
     url.username ||
-    url.password
-  ) {
-    res.status(400).json({ error: "Escribe un enlace HTTPS de GitHub" });
+    url.password) { 
+    res.status(400).json({
+      error: "Escribe un enlace de repositorio que tenga este orde: https://github.com/usuario/repositorio",
+    });
     return;
   }
 
@@ -249,6 +250,10 @@ app.get("/projects/:id/commands", async (req, res) => {
   }
 });
 
-app.listen(port, "127.0.0.1", () => {
-  console.log(`DevLog disponible en http://127.0.0.1:${port}`);
-});
+export { app };
+
+if (import.meta.main) { 
+  app.listen(port, "127.0.0.1", () => {
+    console.log(`Devlog disponible em http://127.0.0.1:${port}`);
+  });
+}

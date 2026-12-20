@@ -35,13 +35,36 @@ code, pre { font-family: "IBM Plex Mono", monospace; }
 .project-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #504945;
 }
 
-.repository-editor { margin-bottom: 24px; }
-.repository-editor summary { cursor: pointer; color: #bdae93; }
+.project-header h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-link {
+  padding: 8px 12px;
+  border: 1px solid #665c54;
+  border-radius: 7px;
+  background: #3c3836;
+  cursor: pointer;
+  text-decoration: none;
+}
 
 .project-columns {
   display: grid;
@@ -90,171 +113,72 @@ pre { overflow-x: auto; padding: 12px; background: #282828; }
   box-shadow: inset 3px 0 0 #fabd2f;
 }
 
-.latest-next-step{
-    display: grid;
-    gap: 4px;
-    margin: 16px 0 20px;
-    padding: 12px 16px;
-    background: #3c3836;
-    border-inline-start: 3px solid #fabd2f;
-    border-radius: 8px;
+.latest-next-step {
+  display: grid;
+  gap: 4px;
+  margin: 16px 0 20px;
+  padding: 12px 16px;
+  background: #3c3836;
+  border-inline-start: 3px solid #fabd2f;
+  border-radius: 8px;
 }
 
 .latest-next-step strong {
-    color: #fabd2f;
-    font-size: 0.875rem;
-}
-
-.latest-next-step span {
-    font-size: 1.125rem;
-    line-height: 1.5;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-
-.note-editor {
-  margin: 16px 0 24px;
-}
-
-.note-editor-trigger {
-  width: fit-content;
   color: #fabd2f;
-}
-
-.note-editor form {
-  margin-top: 12px;
-}
-
-.note-editor-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-}
-
-.note-editor-trigger[aria-expanded="true"] + .note-editor-panel {
-  grid-template-rows: 1fr;
-}
-
-.note-editor-content {
-  min-height: 0;
-  overflow: hidden;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .note-editor-panel {
-    transition: grid-template-rows 200ms ease;
-  }
-}
-
-.command-list {
-    display: grid;
-    gap: 12px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.command-item {
-    min-width: 0;
-    padding: 12px;
-    border: 1px solid #504945;
-    border-radius: 8px;
-}
-
-.command-heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-}
-
-.command-item pre {margin: 8px 0 0;}
-.command-feedback:empty {margin: 0;}
-
-.new-command {margin-top: 16px}
-
-.new-command summary {
-    padding: 8px 0;
-    color: #fabd2f;
-    cursor: pointer;
-}
-
-.new-command fieldset {
-    min-width: 0;
-    margin: 8px 0 0;
-    border: 1px solid #504945;
-}
-
-.project-header {
-  align-items: center;
-  margin-bottom: 24px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #504945;
-}
-
-.project-header h2 {
-  margin: 0;
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-
-.project-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.project-link,
-.project-actions summary,
-.note-editor-trigger {
-  padding: 8px 12px;
-  border: 1px solid #665c54;
-  border-radius: 7px;
-  background: #3c3836;
-  cursor: pointer;
-}
-
-.project-link { text-decoration: none; }
-
-.project-actions .repository-editor {
-  position: relative;
-  margin: 0;
-}
-
-.repository-editor-body {
-  position: absolute;
-  z-index: 2;
-  inset-inline-end: 0;
-  width: min(360px, calc(100vw - 48px));
-  margin-top: 8px;
-  padding: 14px;
-  border: 1px solid #665c54;
-  border-radius: 8px;
-  background: #32302f;
-}
-
-.note-editor {
-  margin: 16px 0 24px;
-}
-
-.note-editor summary {
-  width: fit-content;
-  color: #fabd2f;
-}  
-
-.note-editor form {
-  margin-top: 12px;
+  font-size: 0.875rem;
 }
 
 .latest-next-step span {
   font-size: 1.1875rem;
   font-weight: 600;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
-@media (max-width: 700px) {
-  .repository-editor-body {
-    position: static;
-  }
+.note-editor {
+  margin: 16px 0 24px;
+}
+
+.note-editor form {
+  margin-top: 12px;
+}
+
+.command-list {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.command-item {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #504945;
+  border-radius: 8px;
+}
+
+.command-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.command-heading strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.command-item pre { margin: 8px 0 0; }
+.command-feedback:empty { margin: 0; }
+
+.new-command { margin-top: 16px; }
+
+.new-command fieldset {
+  min-width: 0;
+  margin: 8px 0 0;
+  border: 1px solid #504945;
 }
